@@ -23,6 +23,9 @@ const URL = process.env.CFA_URL || "http://127.0.0.1:8124/index.html";
   if (!d.getElementById("splash").hidden) fail("the loading screen never went away");
   if (!/CLOTHES FOR ALL/.test(txt())) fail("the brand name is missing");
   if (!/Welcome Back/.test(txt())) fail("the sign in screen did not show");
+  // the loading screen must really be gone: a hidden attribute loses to display:flex
+  const sp = d.getElementById("splash");
+  if (sp && w.getComputedStyle(sp).display !== "none") fail("the loading screen is still covering the app");
   ok("loading screen finishes on the sign in screen with the brand name");
   for (const p of ["Google", "Facebook", "Apple"]) {
     if (!txt().includes("Continue with " + p)) fail("no " + p + " button");
